@@ -1,0 +1,50 @@
+{
+  "parent_page": "Creative Testing Pipeline",
+  "databases": [
+    {
+      "name": "Control Ads",
+      "purpose": "Current top 5 ads in the control ad set",
+      "properties": {
+        "Ad Name": "title",
+        "Position": "number (1-5)",
+        "Status": "select [Active, Weak Link, Watch, Recently Replaced]",
+        "Source Test": "relation -> Tests",
+        "Date Entered Control": "date",
+        "Notes": "rich_text"
+      }
+    },
+    {
+      "name": "Tests",
+      "purpose": "One row per angle or brief",
+      "properties": {
+        "Test Name": "title",
+        "Status": "select [Researching, Briefing, Scripting, Production, Editing, Final Review, Launched, Archived]",
+        "Weak Link Replacing": "relation -> Control Ads",
+        "Hypothesis": "rich_text",
+        "Date Started": "date",
+        "Date Launched": "date",
+        "Owner": "person",
+        "Test ID": "unique_id",
+        "Notes": "rich_text",
+        "Videos": "relation -> Videos"
+      }
+    },
+    {
+      "name": "Videos",
+      "purpose": "About six variants per test",
+      "properties": {
+        "Video Name": "title",
+        "Test": "relation -> Tests",
+        "Script #": "number",
+        "Stage": "select [Scripted, Sent to Creator, Filming, Raw Delivered, Internal Review, Revisions Needed, Editing, Final Review, Approved, Launched]",
+        "Waiting On": "select [Owner, Creator, Editor, Approver, Done]",
+        "Creator": "rich_text",
+        "Outcome": "rich_text",
+        "Date Sent to Creator": "date",
+        "Date Launched": "date",
+        "Notes": "rich_text"
+      },
+      "views": ["Waiting on Me (filter: Waiting On = Owner)", "Pipeline Board (kanban by Stage)", "All Videos"]
+    }
+  ]
+}
